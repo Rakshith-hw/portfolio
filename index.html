@@ -477,31 +477,17 @@
                 </div>
             </div>
 
-            <form action="mailto:rakshith.r.eng@gmail.com" method="post" enctype="text/plain" class="glass-card contact-form container-focal-node">
-                <div class="form-row-split">
-                    <div class="input-group">
-                        <label>Name</label>
-                        <input type="text" name="Name" placeholder="Your Name" required>
-                    </div>
-                    <div class="input-group">
-                        <label>Mobile Number</label>
-                        <input type="tel" name="Mobile" placeholder="Your Phone Number" required>
-                    </div>
-                </div>
-                <div class="input-group">
-                    <label>Subject</label>
-                    <input type="text" name="Subject" placeholder="Message Subject" required>
-                </div>
-                <div class="input-group">
-                    <label>Message</label>
-                    <textarea name="Message" rows="5" placeholder="Type your message here..." required></textarea>
-                </div>
-                <div class="input-group">
-                    <button type="submit" class="form-submit-btn">Send System Ping</button>
-                </div>
-            </form>
-        </div>
+   <form id="contactForm" action="https://formspree.io/f/mwvgojga" method="POST" class="glass-card contact-form">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="tel" name="phone" placeholder="Mobile Number" required>
+    <input type="text" name="subject" placeholder="Subject" required>
+    <textarea name="message" rows="5" placeholder="Message" required></textarea>
+    <button type="submit" class="form-submit-btn">Send System Ping</button>
+</form>
 
+<div id="formSuccessMessage" style="display:none; text-align:center; margin-top:20px; color:#10b981;">
+    Message sent successfully! Thank you.
+</div>
         <div class="footer-bottom-bar">
             <p class="copyright">Created by Rakshith R</p>
         </div>

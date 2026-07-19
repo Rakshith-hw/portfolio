@@ -133,3 +133,26 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 160);
     }
 });
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("contactForm");
+    const successMsg = document.getElementById("formSuccessMessage");
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault(); // This stops the redirect
+
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+            method: form.method,
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+            form.reset(); // Clear the form
+            successMsg.style.display = "block"; // Show your message
+            setTimeout(() => { successMsg.style.display = "none"; }, 5000); // Hide after 5 seconds
+        } else {
+            alert("Oops! There was a problem sending your message.");
+        }
+    });
+});
